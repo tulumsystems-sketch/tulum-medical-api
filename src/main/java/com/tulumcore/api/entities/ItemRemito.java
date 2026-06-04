@@ -1,0 +1,36 @@
+package com.tulumcore.api.entities;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "remito_items")
+public class ItemRemito extends BaseEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @JsonBackReference
+    @ManyToOne
+    @JoinColumn(name = "remito_id")
+    private Remito remito;
+
+    @ManyToOne
+    @JoinColumn(name = "producto_id")
+    private Producto producto;
+
+    private Integer cantidad;
+    private String descripcion; // Para ítems sin producto registrado (servicios, etc.)
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Remito getRemito() { return remito; }
+    public void setRemito(Remito remito) { this.remito = remito; }
+    public Producto getProducto() { return producto; }
+    public void setProducto(Producto producto) { this.producto = producto; }
+    public Integer getCantidad() { return cantidad; }
+    public void setCantidad(Integer cantidad) { this.cantidad = cantidad; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+}
